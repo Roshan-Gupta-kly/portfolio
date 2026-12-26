@@ -1,22 +1,27 @@
 @import "tailwindcss";
 
 :root,
-[data-theme="wine"] {
-  --bg-primary: #050505;
-  --accent: #b3133a;
-  --accent-glow: rgba(179, 19, 58, 0.55);
-  --accent-soft: rgba(179, 19, 58, 0.14);
-  --text-primary: #f5f2f2;
-  --border-subtle: #1a1a1a;
-  --theme-transition: 500ms cubic-bezier(0.22, 1, 0.36, 1);
+[data-theme="blue"] {
+  --bg-primary: #03060a;
+  --accent: #0ea5ff;
+  --accent-bright: #38e4ff;
+  --accent-secondary: #1d4ed8;
+  --accent-glow: rgba(14, 165, 255, 0.55);
+  --accent-soft: rgba(14, 165, 255, 0.14);
+  --text-primary: #f5f2ee;
+  --border-subtle: #131c28;
+  --theme-transition: 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-[data-theme="blue"] {
-  --bg-primary: #050505;
-  --accent: #287bff;
-  --accent-glow: rgba(40, 123, 255, 0.55);
-  --accent-soft: rgba(40, 123, 255, 0.14);
-  --text-primary: #f5f2f2;
+[data-theme="wine"] {
+  --bg-primary: #060305;
+  --accent: #8c1d40;
+  --accent-bright: #b83b5e;
+  --accent-secondary: #590d22;
+  --accent-glow: rgba(140, 29, 64, 0.62);
+  --accent-soft: rgba(140, 29, 64, 0.16);
+  --text-primary: #f5f2ee;
+  --border-subtle: #1e1216;
 }
 
 @theme inline {
@@ -78,6 +83,11 @@ body {
     0% calc(100% - 12px),
     0% 12px
   );
+}
+
+/* Keep scrolled section headings clear of the compact top-edge circular navbar */
+section[id]:not(#home) {
+  scroll-margin-top: 108px;
 }
 
 /* Accessible focus rings */

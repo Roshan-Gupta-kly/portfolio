@@ -5,6 +5,8 @@ export interface ThemeTokens {
   label: string;
   bgPrimary: string;
   accent: string;
+  accentBright: string;
+  accentSecondary: string;
   accentGlow: string;
   accentSoft: string;
   textPrimary: string;
@@ -13,21 +15,25 @@ export interface ThemeTokens {
 export const THEMES: Record<ThemeMode, ThemeTokens> = {
   wine: {
     id: "wine",
-    label: "Wine Red",
-    bgPrimary: "#050505",
-    accent: "#B3133A",
-    accentGlow: "rgba(179, 19, 58, 0.55)",
-    accentSoft: "rgba(179, 19, 58, 0.14)",
-    textPrimary: "#F5F2F2",
+    label: "Burgundy",
+    bgPrimary: "#060305",
+    accent: "#8C1D40",
+    accentBright: "#B83B5E",
+    accentSecondary: "#590D22",
+    accentGlow: "rgba(140, 29, 64, 0.62)",
+    accentSoft: "rgba(140, 29, 64, 0.16)",
+    textPrimary: "#F5F2EE",
   },
   blue: {
     id: "blue",
     label: "Electric Blue",
-    bgPrimary: "#050505",
-    accent: "#287BFF",
-    accentGlow: "rgba(40, 123, 255, 0.55)",
-    accentSoft: "rgba(40, 123, 255, 0.14)",
-    textPrimary: "#F5F2F2",
+    bgPrimary: "#03060A",
+    accent: "#0EA5FF",
+    accentBright: "#38E4FF",
+    accentSecondary: "#1D4ED8",
+    accentGlow: "rgba(14, 165, 255, 0.55)",
+    accentSoft: "rgba(14, 165, 255, 0.14)",
+    textPrimary: "#F5F2EE",
   },
 };
 

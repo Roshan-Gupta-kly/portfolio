@@ -9,6 +9,8 @@ function applyThemeToDocument(mode: ThemeMode) {
   root.setAttribute("data-theme", mode);
   root.style.setProperty("--bg-primary", tokens.bgPrimary);
   root.style.setProperty("--accent", tokens.accent);
+  root.style.setProperty("--accent-bright", tokens.accentBright);
+  root.style.setProperty("--accent-secondary", tokens.accentSecondary);
   root.style.setProperty("--accent-glow", tokens.accentGlow);
   root.style.setProperty("--accent-soft", tokens.accentSoft);
   root.style.setProperty("--text-primary", tokens.textPrimary);
@@ -23,11 +25,11 @@ export interface UseThemeResult {
 }
 
 export function useTheme(): UseThemeResult {
-  const [theme, setThemeState] = useState<ThemeMode>("wine");
+  const [theme, setThemeState] = useState<ThemeMode>("blue");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    let initial: ThemeMode = "wine";
+    let initial: ThemeMode = "blue";
     try {
       const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
       if (saved === "wine" || saved === "blue") {

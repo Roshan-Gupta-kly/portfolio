@@ -42,16 +42,22 @@ const themeInitScript = `
 (function() {
   try {
     var saved = window.localStorage.getItem('roshan-portfolio-theme');
-    var theme = saved === 'blue' ? 'blue' : 'wine';
+    var theme = saved === 'wine' ? 'wine' : 'blue';
     document.documentElement.setAttribute('data-theme', theme);
-    if (theme === 'blue') {
-      document.documentElement.style.setProperty('--accent', '#287BFF');
-      document.documentElement.style.setProperty('--accent-glow', 'rgba(40, 123, 255, 0.55)');
-      document.documentElement.style.setProperty('--accent-soft', 'rgba(40, 123, 255, 0.14)');
+    if (theme === 'wine') {
+      document.documentElement.style.setProperty('--bg-primary', '#060305');
+      document.documentElement.style.setProperty('--accent', '#8C1D40');
+      document.documentElement.style.setProperty('--accent-bright', '#B83B5E');
+      document.documentElement.style.setProperty('--accent-secondary', '#590D22');
+      document.documentElement.style.setProperty('--accent-glow', 'rgba(140, 29, 64, 0.62)');
+      document.documentElement.style.setProperty('--accent-soft', 'rgba(140, 29, 64, 0.16)');
     } else {
-      document.documentElement.style.setProperty('--accent', '#B3133A');
-      document.documentElement.style.setProperty('--accent-glow', 'rgba(179, 19, 58, 0.55)');
-      document.documentElement.style.setProperty('--accent-soft', 'rgba(179, 19, 58, 0.14)');
+      document.documentElement.style.setProperty('--bg-primary', '#03060A');
+      document.documentElement.style.setProperty('--accent', '#0EA5FF');
+      document.documentElement.style.setProperty('--accent-bright', '#38E4FF');
+      document.documentElement.style.setProperty('--accent-secondary', '#1D4ED8');
+      document.documentElement.style.setProperty('--accent-glow', 'rgba(14, 165, 255, 0.55)');
+      document.documentElement.style.setProperty('--accent-soft', 'rgba(14, 165, 255, 0.14)');
     }
   } catch (e) {}
 })();
@@ -65,14 +71,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="wine"
+      data-theme="blue"
       suppressHydrationWarning
       className={`${inter.variable} ${spaceGrotesk.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen bg-[#050505] text-[#F5F2F2] antialiased selection:bg-[var(--accent)] selection:text-[#F5F2F2]">
+      <body className="min-h-screen bg-[var(--bg-primary)] text-[#F5F2EE] antialiased selection:bg-[var(--accent)] selection:text-[#F5F2EE] theme-transition">
         {children}
       </body>
     </html>
