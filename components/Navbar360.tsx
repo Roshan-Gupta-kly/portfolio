@@ -481,9 +481,6 @@ export function Navbar360() {
           className="h-1.5 w-1.5 rounded-full bg-[var(--accent-bright)] theme-transition"
           style={{ boxShadow: "0 0 8px var(--accent-bright)" }}
         />
-        <span className="text-[10px] font-medium tracking-[0.2em] text-[#F5F2EE]/55 uppercase">
-          Lab.AI
-        </span>
       </a>
 
       {/* Mobile Compact Circular Navigation Menu */}
