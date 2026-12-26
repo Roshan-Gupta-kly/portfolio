@@ -45,12 +45,12 @@ const themeInitScript = `
     var theme = saved === 'wine' ? 'wine' : 'blue';
     document.documentElement.setAttribute('data-theme', theme);
     if (theme === 'wine') {
-      document.documentElement.style.setProperty('--bg-primary', '#060305');
-      document.documentElement.style.setProperty('--accent', '#8C1D40');
-      document.documentElement.style.setProperty('--accent-bright', '#B83B5E');
-      document.documentElement.style.setProperty('--accent-secondary', '#590D22');
-      document.documentElement.style.setProperty('--accent-glow', 'rgba(140, 29, 64, 0.62)');
-      document.documentElement.style.setProperty('--accent-soft', 'rgba(140, 29, 64, 0.16)');
+      document.documentElement.style.setProperty('--bg-primary', '#060204');
+      document.documentElement.style.setProperty('--accent', '#660033');
+      document.documentElement.style.setProperty('--accent-bright', '#991F5C');
+      document.documentElement.style.setProperty('--accent-secondary', '#400020');
+      document.documentElement.style.setProperty('--accent-glow', 'rgba(102, 0, 51, 0.72)');
+      document.documentElement.style.setProperty('--accent-soft', 'rgba(102, 0, 51, 0.18)');
     } else {
       document.documentElement.style.setProperty('--bg-primary', '#03060A');
       document.documentElement.style.setProperty('--accent', '#0EA5FF');

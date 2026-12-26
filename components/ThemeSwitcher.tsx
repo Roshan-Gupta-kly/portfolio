@@ -45,17 +45,17 @@ export function ThemeSwitcher() {
         aria-label="Switch to Burgundy theme"
         className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] uppercase theme-transition cursor-pointer ${
           !isBlue
-            ? "border border-[#8C1D40]/85 bg-[#8C1D40]/26 text-[#F5F2EE]"
+            ? "border border-[#660033]/90 bg-[#660033]/30 text-[#F5F2EE]"
             : "border border-transparent text-[#F5F2EE]/55 hover:text-[#F5F2EE]"
         }`}
         style={{
-          boxShadow: !isBlue ? "0 0 14px -4px rgba(184, 59, 94, 0.6)" : "none",
+          boxShadow: !isBlue ? "0 0 14px -4px rgba(102, 0, 51, 0.85)" : "none",
         }}
       >
         <span
-          className="h-2 w-2 rounded-full bg-[#B83B5E]"
+          className="h-2 w-2 rounded-full bg-[#660033] ring-1 ring-[#991F5C]/70"
           style={{
-            boxShadow: !isBlue ? "0 0 8px #B83B5E" : "none",
+            boxShadow: !isBlue ? "0 0 8px #991F5C" : "none",
           }}
         />
         <span className="hidden sm:inline">Burgundy</span>

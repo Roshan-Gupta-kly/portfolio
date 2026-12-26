@@ -14,14 +14,14 @@
 }
 
 [data-theme="wine"] {
-  --bg-primary: #060305;
-  --accent: #8c1d40;
-  --accent-bright: #b83b5e;
-  --accent-secondary: #590d22;
-  --accent-glow: rgba(140, 29, 64, 0.62);
-  --accent-soft: rgba(140, 29, 64, 0.16);
+  --bg-primary: #060204;
+  --accent: #660033;
+  --accent-bright: #991f5c;
+  --accent-secondary: #400020;
+  --accent-glow: rgba(102, 0, 51, 0.72);
+  --accent-soft: rgba(102, 0, 51, 0.18);
   --text-primary: #f5f2ee;
-  --border-subtle: #1e1216;
+  --border-subtle: #1e0d15;
 }
 
 @theme inline {

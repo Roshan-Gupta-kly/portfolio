@@ -16,12 +16,12 @@ export const THEMES: Record<ThemeMode, ThemeTokens> = {
   wine: {
     id: "wine",
     label: "Burgundy",
-    bgPrimary: "#060305",
-    accent: "#8C1D40",
-    accentBright: "#B83B5E",
-    accentSecondary: "#590D22",
-    accentGlow: "rgba(140, 29, 64, 0.62)",
-    accentSoft: "rgba(140, 29, 64, 0.16)",
+    bgPrimary: "#060204",
+    accent: "#660033",
+    accentBright: "#991F5C",
+    accentSecondary: "#400020",
+    accentGlow: "rgba(102, 0, 51, 0.72)",
+    accentSoft: "rgba(102, 0, 51, 0.18)",
     textPrimary: "#F5F2EE",
   },
   blue: {
