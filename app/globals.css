@@ -34,6 +34,30 @@
   --border-subtle: #1e0d15;
 }
 
+/* White (light) background surface overrides — dark mode stays 100% untouched */
+[data-surface="light"][data-theme="blue"],
+[data-surface="light"] {
+  --bg-primary: #f7f9fc;
+  --text-primary: #0b1220;
+  --panel-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(241, 246, 252, 0.88) 100%);
+  --panel-border: rgba(14, 165, 255, 0.28);
+  --panel-border-hover: rgba(14, 165, 255, 0.72);
+  --panel-inner-highlight: rgba(14, 165, 255, 0.22);
+  --panel-shadow: 0 10px 30px -18px rgba(14, 116, 204, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --border-subtle: rgba(15, 23, 42, 0.1);
+}
+
+[data-surface="light"][data-theme="wine"] {
+  --bg-primary: #fcf8fa;
+  --text-primary: #1a0b12;
+  --panel-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(250, 240, 245, 0.88) 100%);
+  --panel-border: rgba(102, 0, 51, 0.24);
+  --panel-border-hover: rgba(153, 31, 92, 0.65);
+  --panel-inner-highlight: rgba(153, 31, 92, 0.18);
+  --panel-shadow: 0 10px 30px -18px rgba(102, 0, 51, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --border-subtle: rgba(102, 0, 51, 0.12);
+}
+
 @theme inline {
   --color-background: var(--bg-primary);
   --color-foreground: var(--text-primary);
@@ -151,6 +175,73 @@ body {
 
 .animate-hud-pulse {
   animation: hudPulseSoft 3.8s ease-in-out infinite;
+}
+
+/* Light surface utility adaptation so all existing designs stay intact */
+[data-surface="light"] .hud-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(11, 18, 32, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 18, 32, 0.05) 1px, transparent 1px);
+}
+
+[data-surface="light"] .bg-\[\#050505\],
+[data-surface="light"] .bg-\[\#040a14\]\/70,
+[data-surface="light"] .bg-\[\#04070c\]\/80,
+[data-surface="light"] .bg-\[\#03060a\]\/75,
+[data-surface="light"] .bg-\[\#03060a\]\/80,
+[data-surface="light"] .bg-\[\#03060a\]\/90,
+[data-surface="light"] .bg-\[\#03060a\]\/95 {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+}
+
+[data-surface="light"] .bg-white\/\[0\.015\] {
+  background-color: rgba(11, 18, 32, 0.025) !important;
+}
+
+[data-surface="light"] .border-\[\#1a1a1a\],
+[data-surface="light"] .border-white\/10 {
+  border-color: rgba(11, 18, 32, 0.12) !important;
+}
+
+[data-surface="light"] .text-\[\#F5F2EE\],
+[data-surface="light"] .text-\[\#F5F2F2\] {
+  color: var(--text-primary) !important;
+}
+
+[data-surface="light"] .text-\[\#F5F2EE\]\/90,
+[data-surface="light"] .text-\[\#F5F2F2\]\/90,
+[data-surface="light"] .text-\[\#F5F2EE\]\/88,
+[data-surface="light"] .text-\[\#F5F2EE\]\/85,
+[data-surface="light"] .text-\[\#F5F2F2\]\/85,
+[data-surface="light"] .text-\[\#F5F2EE\]\/82,
+[data-surface="light"] .text-\[\#F5F2EE\]\/80 {
+  color: rgba(11, 18, 32, 0.86) !important;
+}
+
+[data-surface="light"] .text-\[\#F5F2EE\]\/78,
+[data-surface="light"] .text-\[\#F5F2EE\]\/76,
+[data-surface="light"] .text-\[\#F5F2F2\]\/75,
+[data-surface="light"] .text-\[\#F5F2EE\]\/72,
+[data-surface="light"] .text-\[\#F5F2EE\]\/70,
+[data-surface="light"] .text-\[\#F5F2EE\]\/68,
+[data-surface="light"] .text-\[\#F5F2EE\]\/65,
+[data-surface="light"] .text-\[\#F5F2EE\]\/62,
+[data-surface="light"] .text-\[\#F5F2EE\]\/60 {
+  color: rgba(11, 18, 32, 0.68) !important;
+}
+
+[data-surface="light"] .text-\[\#F5F2EE\]\/50,
+[data-surface="light"] .text-\[\#F5F2EE\]\/42 {
+  color: rgba(11, 18, 32, 0.54) !important;
+}
+
+[data-surface="light"] .hover\:text-\[\#F5F2EE\]:hover,
+[data-surface="light"] .group:hover .group-hover\:text-\[\#F5F2EE\] {
+  color: var(--text-primary) !important;
+}
+
+[data-surface="light"] ::-webkit-scrollbar-track {
+  background: #e9eef5;
 }
 
 /* Keep scrolled section headings clear of the compact top-edge circular navbar */

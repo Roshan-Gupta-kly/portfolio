@@ -1,4 +1,5 @@
 export type ThemeMode = "wine" | "blue";
+export type SurfaceMode = "dark" | "light";
 
 export interface ThemeTokens {
   id: ThemeMode;
@@ -125,3 +126,4 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
 ];
 
 export const THEME_STORAGE_KEY = "roshan-portfolio-theme";
+export const SURFACE_STORAGE_KEY = "roshan-portfolio-surface";

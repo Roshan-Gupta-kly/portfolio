@@ -19,7 +19,13 @@ interface DataNode {
   r: number;
 }
 
-function NeuralPipelineCanvas({ accent }: { accent: string }) {
+function NeuralPipelineCanvas({
+  accent,
+  isLight,
+}: {
+  accent: string;
+  isLight: boolean;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -115,7 +121,7 @@ function NeuralPipelineCanvas({ accent }: { accent: string }) {
           const py = pointer.y * h;
           const pDist = Math.hypot(ax - px, ay - py);
           if (pDist < 130) {
-            ctx.strokeStyle = "#F5F2F2";
+            ctx.strokeStyle = isLight ? "#0b1220" : "#F5F2F2";
             ctx.globalAlpha = (1 - pDist / 130) * 0.5;
             ctx.beginPath();
             ctx.moveTo(ax, ay);
@@ -130,7 +136,7 @@ function NeuralPipelineCanvas({ accent }: { accent: string }) {
         const nx = n.x * w;
         const ny = n.y * h;
         ctx.globalAlpha = idx % 3 === 0 ? 0.95 : 0.7;
-        ctx.fillStyle = idx % 3 === 0 ? accent : "#F5F2F2";
+        ctx.fillStyle = idx % 3 === 0 ? accent : isLight ? "#0b1220" : "#F5F2F2";
         ctx.beginPath();
         ctx.arc(nx, ny, n.r, 0, Math.PI * 2);
         ctx.fill();
@@ -149,7 +155,7 @@ function NeuralPipelineCanvas({ accent }: { accent: string }) {
       canvas.removeEventListener("pointerleave", onPointerLeave);
       mq.removeEventListener("change", onMqChange);
     };
-  }, [accent]);
+  }, [accent, isLight]);
 
   return (
     <canvas
@@ -161,7 +167,8 @@ function NeuralPipelineCanvas({ accent }: { accent: string }) {
 }
 
 export function AboutSection() {
-  const { tokens } = useTheme();
+  const { tokens, surface, mounted } = useTheme();
+  const isLight = mounted && surface === "light";
 
   return (
     <section
@@ -241,7 +248,7 @@ export function AboutSection() {
                     "radial-gradient(circle at 80% 85%, var(--accent-glow) 0%, transparent 60%)",
                 }}
               />
-              <NeuralPipelineCanvas accent={tokens.accent} />
+              <NeuralPipelineCanvas accent={tokens.accent} isLight={isLight} />
               <div className="pointer-events-none absolute bottom-6 left-6 right-6">
                 <p className="font-[family-name:var(--font-space-grotesk)] text-xl font-semibold tracking-tight text-[#F5F2F2] sm:text-2xl">
                   Data Today.

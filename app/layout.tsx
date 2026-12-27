@@ -43,16 +43,21 @@ const themeInitScript = `
   try {
     var saved = window.localStorage.getItem('roshan-portfolio-theme');
     var theme = saved === 'wine' ? 'wine' : 'blue';
+    var savedSurface = window.localStorage.getItem('roshan-portfolio-surface');
+    var surface = savedSurface === 'light' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-surface', surface);
     if (theme === 'wine') {
-      document.documentElement.style.setProperty('--bg-primary', '#060204');
+      document.documentElement.style.setProperty('--bg-primary', surface === 'light' ? '#fcf8fa' : '#060204');
+      document.documentElement.style.setProperty('--text-primary', surface === 'light' ? '#0b1220' : '#F5F2EE');
       document.documentElement.style.setProperty('--accent', '#660033');
       document.documentElement.style.setProperty('--accent-bright', '#991F5C');
       document.documentElement.style.setProperty('--accent-secondary', '#400020');
       document.documentElement.style.setProperty('--accent-glow', 'rgba(102, 0, 51, 0.72)');
       document.documentElement.style.setProperty('--accent-soft', 'rgba(102, 0, 51, 0.18)');
     } else {
-      document.documentElement.style.setProperty('--bg-primary', '#03060A');
+      document.documentElement.style.setProperty('--bg-primary', surface === 'light' ? '#f7f9fc' : '#03060A');
+      document.documentElement.style.setProperty('--text-primary', surface === 'light' ? '#0b1220' : '#F5F2EE');
       document.documentElement.style.setProperty('--accent', '#0EA5FF');
       document.documentElement.style.setProperty('--accent-bright', '#38E4FF');
       document.documentElement.style.setProperty('--accent-secondary', '#1D4ED8');
@@ -72,6 +77,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="blue"
+      data-surface="dark"
       suppressHydrationWarning
       className={`${inter.variable} ${spaceGrotesk.variable}`}
     >
