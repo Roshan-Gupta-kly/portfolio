@@ -29,6 +29,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { SKILL_CATEGORIES, type SkillIconName } from "@/lib/skills";
+import { CircuitBackdrop, HudCorners, SectionHeader, SectionWaveArc } from "@/components/SciFiPrimitives";
 
 const ICON_MAP: Record<SkillIconName, LucideIcon> = {
   code: Code2,
@@ -61,62 +62,134 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative mx-auto w-full max-w-6xl scroll-mt-24 px-6 py-24 sm:px-8"
+      className="relative w-full scroll-mt-24 overflow-hidden bg-[var(--bg-primary)] pt-8 pb-16 theme-transition"
     >
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.6 }}
-      >
-        {/* Heading */}
-        <div className="mb-12 flex items-center gap-4">
-          <span
-            aria-hidden="true"
-            className="h-[2px] w-10 bg-[var(--accent)] theme-transition"
-            style={{ boxShadow: "0 0 12px var(--accent-glow)" }}
-          />
-          <h2 className="font-[family-name:var(--font-space-grotesk)] text-2xl font-bold tracking-[0.06em] uppercase sm:text-4xl">
-            <span className="text-[#F5F2F2]">Technical </span>
-            <span className="text-[var(--accent)] theme-transition">Skills</span>
-          </h2>
-        </div>
+      <CircuitBackdrop />
 
-        {/* Four categorized card grids */}
-        <div className="space-y-10">
-          {SKILL_CATEGORIES.map((category) => (
-            <div key={category.id}>
-              <h3 className="mb-4 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-[#F5F2F2]/75 uppercase sm:text-sm">
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)] theme-transition" />
-                {category.title}
-              </h3>
+      {/* Subtle ambient side glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-0 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-22 blur-3xl theme-transition"
+        style={{
+          background:
+            "radial-gradient(circle, var(--accent-glow) 0%, transparent 72%)",
+        }}
+      />
 
-              <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-                {category.items.map((skill) => {
-                  const Icon = ICON_MAP[skill.icon];
-                  return (
-                    <div
-                      key={skill.name}
-                      className="group flex flex-col items-center justify-center gap-3 rounded-xl border border-[#1a1a1a] bg-[#050505] px-4 py-5 text-center theme-transition hover:border-[var(--accent)]"
-                      style={{
-                        boxShadow: "inset 0 0 0 1px rgba(245,242,242,0.02)",
-                      }}
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 sm:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <SectionHeader primary="Technical" accent="Skills" />
+
+          {/* 2x2 glowing glass panel grid anchored by a left HUD node-rail */}
+          <div className="relative lg:pl-10">
+            {/* Vertical glowing HUD rail (desktop) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-8 bottom-8 left-2.5 hidden w-px lg:block"
+              style={{
+                background:
+                  "linear-gradient(180deg, transparent 0%, var(--accent-bright) 18%, var(--accent) 50%, var(--accent-bright) 82%, transparent 100%)",
+                opacity: 0.5,
+              }}
+            />
+
+            {/* Two glowing circular nodes matching the two rows */}
+            {[0, 1].map((nodeIdx) => (
+              <span
+                key={nodeIdx}
+                aria-hidden="true"
+                className="pointer-events-none absolute left-[3px] hidden h-3.5 w-3.5 items-center justify-center rounded-full border border-[var(--accent-bright)] bg-[var(--bg-primary)] lg:flex theme-transition"
+                style={{
+                  top: nodeIdx === 0 ? "22%" : "72%",
+                  boxShadow: "0 0 14px var(--accent-glow)",
+                }}
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-bright)]" />
+              </span>
+            ))}
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {SKILL_CATEGORIES.map((category, catIdx) => (
+                <motion.div
+                  key={category.id}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: catIdx * 0.06,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="hud-glass-panel relative overflow-hidden rounded-2xl p-6 sm:p-7"
+                >
+                  <HudCorners className="opacity-65" />
+
+                  {/* Top internal specular glow */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-px"
+                    style={{
+                      background:
+                        "linear-gradient(90deg, transparent 0%, var(--accent-bright) 50%, transparent 100%)",
+                      opacity: 0.45,
+                    }}
+                  />
+
+                  {/* Category title */}
+                  <div className="mb-6 flex items-center justify-between gap-3">
+                    <h3
+                      className="text-xs font-semibold tracking-[0.18em] uppercase sm:text-[13px] theme-transition"
+                      style={{ color: "var(--accent-bright)" }}
                     >
-                      <Icon
-                        className="h-6 w-6 stroke-[1.6] text-[#F5F2F2] theme-transition group-hover:text-[var(--accent)]"
-                        aria-hidden="true"
-                      />
-                      <span className="text-xs font-medium tracking-wide text-[#F5F2F2]/85 sm:text-sm">
-                        {skill.name}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
+                      {category.title}
+                    </h3>
+                    <span className="text-[11px] font-medium tracking-[0.12em] text-[#F5F2EE]/42">
+                      {category.items.length}
+                    </span>
+                  </div>
+
+                  {/* Icon Grid */}
+                  <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
+                    {category.items.map((skill) => {
+                      const Icon = ICON_MAP[skill.icon];
+                      return (
+                        <div
+                          key={skill.name}
+                          className="group flex flex-col items-center justify-start gap-2.5 rounded-xl border border-transparent bg-white/[0.015] px-2 py-3 text-center theme-transition hover:-translate-y-0.5 hover:border-[var(--accent)]/40 hover:bg-[var(--accent-soft)]/55"
+                        >
+                          <div
+                            className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--accent)]/22 bg-[#040a14]/70 theme-transition group-hover:border-[var(--accent-bright)]/70"
+                            style={{
+                              boxShadow: "0 0 14px -8px var(--accent-glow)",
+                            }}
+                          >
+                            <Icon
+                              className="h-5 w-5 stroke-[1.6] text-[#F5F2EE]/90 theme-transition group-hover:text-[var(--accent-bright)]"
+                              aria-hidden="true"
+                            />
+                          </div>
+                          <span className="text-[11px] font-medium leading-tight text-[#F5F2EE]/80 theme-transition group-hover:text-[#F5F2EE]">
+                            {skill.name}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </motion.div>
+              ))}
             </div>
-          ))}
-        </div>
-      </motion.div>
+          </div>
+        </motion.div>
+      </div>
+
+      <div className="mt-14">
+        <SectionWaveArc flip />
+      </div>
     </section>
   );
 }

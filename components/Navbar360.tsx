@@ -84,23 +84,57 @@ export function Navbar360() {
   }, [springRotation]);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: "-38% 0px -48% 0px", threshold: 0.05 }
-    );
+    let rafId = 0;
 
-    NAV_ITEMS.forEach((item) => {
-      const el = document.getElementById(item.id);
-      if (el) observer.observe(el);
-    });
+    const updateActiveSection = () => {
+      rafId = 0;
+      const scrollY = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+      const viewportHeight = window.innerHeight;
 
-    return () => observer.disconnect();
+      // Top of page -> Home
+      if (scrollY < 80) {
+        setActiveId(NAV_ITEMS[0].id);
+        return;
+      }
+
+      // Near bottom of page -> Contact (handles shorter final sections reliably)
+      if (scrollY + viewportHeight >= docHeight - 60) {
+        setActiveId(NAV_ITEMS[NAV_ITEMS.length - 1].id);
+        return;
+      }
+
+      // Focal reading line (~38% down from top of viewport)
+      const anchorY = viewportHeight * 0.38;
+      let current = NAV_ITEMS[0].id;
+
+      for (const item of NAV_ITEMS) {
+        const el = document.getElementById(item.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= anchorY) {
+          current = item.id;
+        }
+      }
+
+      setActiveId(current);
+    };
+
+    const scheduleUpdate = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateActiveSection);
+      }
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
   }, []);
 
   const getPointerAngle = useCallback((clientX: number, clientY: number) => {

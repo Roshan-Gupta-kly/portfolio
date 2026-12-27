@@ -8,6 +8,7 @@ import { SkillsSection } from "@/components/SkillsSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { ContactSection } from "@/components/ContactSection";
+import { EarthHorizonBackdrop } from "@/components/EarthHorizonBackdrop";
 import { Footer } from "@/components/Footer";
 
 export default function HomePage() {
@@ -15,7 +16,7 @@ export default function HomePage() {
   const hasCustomModel = fs.existsSync(modelPath);
 
   return (
-    <main className="relative min-h-screen w-full overflow-x-clip bg-[#050505] text-[#F5F2F2]">
+    <main className="relative min-h-screen w-full overflow-x-clip bg-[var(--bg-primary)] text-[var(--text-primary)] theme-transition">
       <Navbar360 />
       <ThemeSwitcher />
       <HeroSection hasCustomModel={hasCustomModel} />
@@ -23,8 +24,11 @@ export default function HomePage() {
       <SkillsSection />
       <ProjectsSection />
       <ExperienceSection />
-      <ContactSection />
-      <Footer />
+      <div className="relative w-full overflow-hidden">
+        <EarthHorizonBackdrop />
+        <ContactSection />
+        <Footer />
+      </div>
     </main>
   );
 }
