@@ -10,6 +10,7 @@ import { ExperienceSection } from "@/components/ExperienceSection";
 import { ContactSection } from "@/components/ContactSection";
 import { EarthHorizonBackdrop } from "@/components/EarthHorizonBackdrop";
 import { Footer } from "@/components/Footer";
+import { FloatingCompanion } from "@/components/FloatingCompanion";
 
 export default function HomePage() {
   const modelPath = path.join(process.cwd(), "public", "models", "robot.glb");
@@ -19,6 +20,7 @@ export default function HomePage() {
     <main className="relative min-h-screen w-full overflow-x-clip bg-[var(--bg-primary)] text-[var(--text-primary)] theme-transition">
       <Navbar360 />
       <ThemeSwitcher />
+      <FloatingCompanion />
       <HeroSection hasCustomModel={hasCustomModel} />
       <AboutSection />
       <SkillsSection />

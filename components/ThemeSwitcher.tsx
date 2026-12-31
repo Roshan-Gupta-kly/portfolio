@@ -70,7 +70,7 @@ export function ThemeSwitcher() {
               boxShadow: isBlue ? "0 0 8px #38E4FF" : "none",
             }}
           />
-          <span className="hidden sm:inline">Electric Blue</span>
+          <span className="hidden lg:inline">Electric Blue</span>
         </button>
 
         <button
@@ -97,7 +97,7 @@ export function ThemeSwitcher() {
               boxShadow: !isBlue ? "0 0 8px #991F5C" : "none",
             }}
           />
-          <span className="hidden sm:inline">Burgundy</span>
+          <span className="hidden lg:inline">Burgundy</span>
         </button>
       </div>
     </div>

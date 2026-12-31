@@ -4,10 +4,20 @@ import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
+export interface AssemblySyncState {
+  ringEnergy: number;
+  ringSpinBoost: number;
+  ringScale: number;
+  beamEnergy: number;
+  reactorPower: number;
+  cameraShake: number;
+}
+
 interface RotatingRingProps {
   accentColor: string;
   accentBright: string;
   reducedMotion: boolean;
+  syncRef?: React.MutableRefObject<AssemblySyncState>;
 }
 
 function createHudRingTexture(): THREE.CanvasTexture {
@@ -99,7 +109,9 @@ export function RotatingRing({
   accentColor,
   accentBright,
   reducedMotion,
+  syncRef,
 }: RotatingRingProps) {
+  const rootGroupRef = useRef<THREE.Group>(null);
   const hudRingRef = useRef<THREE.Mesh>(null);
   const arcGroupRef = useRef<THREE.Group>(null);
   const counterArcRef = useRef<THREE.Group>(null);
@@ -223,29 +235,42 @@ export function RotatingRing({
 
   useFrame((state, delta) => {
     const t = state.clock.elapsedTime;
+    const energy = syncRef ? syncRef.current.ringEnergy : 1;
+    const spinBoost = syncRef ? syncRef.current.ringSpinBoost : 1;
+    const scale = syncRef ? syncRef.current.ringScale : 1;
+
+    if (rootGroupRef.current) {
+      rootGroupRef.current.scale.setScalar(scale);
+    }
+
     if (!reducedMotion) {
       if (hudRingRef.current) {
-        hudRingRef.current.rotation.z -= delta * 0.08;
+        hudRingRef.current.rotation.z -= delta * 0.08 * spinBoost;
       }
       if (arcGroupRef.current) {
-        arcGroupRef.current.rotation.z += delta * 0.16;
+        arcGroupRef.current.rotation.z += delta * 0.16 * spinBoost;
       }
       if (counterArcRef.current) {
-        counterArcRef.current.rotation.z -= delta * 0.24;
+        counterArcRef.current.rotation.z -= delta * 0.24 * spinBoost;
       }
       if (gyroRef.current) {
-        gyroRef.current.rotation.z += delta * 0.1;
+        gyroRef.current.rotation.z += delta * 0.1 * spinBoost;
       }
     }
+
+    ringMaterial.opacity = 0.9 * energy;
+    brightArcMaterial.opacity = 0.95 * energy;
+    whiteArcMaterial.opacity = 0.85 * energy;
+    hudPlaneMaterial.opacity = 0.38 * energy;
+
     if (outerHaloRef.current) {
-      softHaloMaterial.opacity = reducedMotion
-        ? 0.2
-        : 0.15 + Math.sin(t * 1.6) * 0.065;
+      const baseHalo = reducedMotion ? 0.2 : 0.15 + Math.sin(t * 1.6) * 0.065;
+      softHaloMaterial.opacity = baseHalo * energy;
     }
   });
 
   return (
-    <group position={[0, 1.84, -0.85]}>
+    <group ref={rootGroupRef} position={[0, 1.84, -0.85]}>
       {/* Main hero ring */}
       <mesh geometry={geometries.mainTorus} material={ringMaterial} />
 

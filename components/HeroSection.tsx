@@ -1,12 +1,13 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { BarChart3, BrainCircuit, Database } from "lucide-react";
+import { BarChart3, BrainCircuit, Database, RotateCcw } from "lucide-react";
 import { PROFILE } from "@/lib/constants";
 import { useTheme } from "@/hooks/useTheme";
 import { useMousePosition } from "@/hooks/useMousePosition";
+import { assemblyAudio } from "@/lib/assemblyAudio";
 
 const RobotScene = dynamic(() => import("@/components/RobotScene"), {
   ssr: false,
@@ -30,18 +31,45 @@ const HERO_PILLARS = [
   { label: "Machine Learning & AI", Icon: BrainCircuit },
 ];
 
+type AssemblyPhase = "assembling" | "ignition" | "complete";
+
 export function HeroSection({ hasCustomModel }: HeroSectionProps) {
   const { tokens } = useTheme();
   const mouse = useMousePosition();
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [replayKey, setReplayKey] = useState(0);
+  const [assemblyPhase, setAssemblyPhase] = useState<AssemblyPhase>("assembling");
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     setReducedMotion(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    if (mq.matches) {
+      setAssemblyPhase("complete");
+    }
+    const onChange = (e: MediaQueryListEvent) => {
+      setReducedMotion(e.matches);
+      if (e.matches) {
+        setAssemblyPhase("complete");
+      }
+    };
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
+
+  const handleAssemblyPhase = useCallback((phase: AssemblyPhase) => {
+    setAssemblyPhase(phase);
+  }, []);
+
+  const handleReplay = useCallback(() => {
+    if (reducedMotion) return;
+    assemblyAudio.unlock();
+    setAssemblyPhase("assembling");
+    setReplayKey((prev) => prev + 1);
+  }, [reducedMotion]);
+
+  // Show hero typography smoothly starting on reactor ignition (or immediately if reduced motion)
+  const textRevealed =
+    reducedMotion || assemblyPhase === "ignition" || assemblyPhase === "complete";
 
   return (
     <section
@@ -92,9 +120,11 @@ export function HeroSection({ hasCustomModel }: HeroSectionProps) {
           mouseY={mouse.normalizedY}
           hasCustomModel={hasCustomModel}
           reducedMotion={reducedMotion}
+          replayKey={replayKey}
+          onAssemblyPhase={handleAssemblyPhase}
         />
 
-        {/* Soft bottom & side fade into page surface */}
+        {/* Subtle bottom & side fade into page surface */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[var(--bg-primary)] via-[var(--bg-primary)]/70 to-transparent theme-transition"
@@ -107,12 +137,29 @@ export function HeroSection({ hasCustomModel }: HeroSectionProps) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[var(--bg-primary)] to-transparent theme-transition"
         />
+
+        {/* Optional minimal Replay Assembly button (appears cleanly once suit finishes locking) */}
+        {!reducedMotion && assemblyPhase === "complete" && (
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            onClick={handleReplay}
+            aria-label="Replay robot assembly animation"
+            title="Replay Assembly"
+            className="absolute right-4 bottom-4 z-30 inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/30 bg-[var(--bg-primary)]/70 px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-[#F5F2EE]/70 uppercase backdrop-blur-md theme-transition hover:border-[var(--accent-bright)]/70 hover:text-[#F5F2EE] cursor-pointer sm:right-6 sm:bottom-5"
+          >
+            <RotateCcw className="h-3 w-3 text-[var(--accent-bright)] theme-transition" aria-hidden="true" />
+            <span className="hidden sm:inline">Replay</span>
+          </motion.button>
+        )}
       </div>
 
-      {/* Hero Typography & Three Skill Indicators */}
+      {/* Hero Typography & Three Skill Indicators — synchronized with ignition */}
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+        animate={textRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
         transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-20 -mt-3 flex w-full max-w-4xl flex-col items-center px-6 text-center"
       >
@@ -152,7 +199,17 @@ export function HeroSection({ hasCustomModel }: HeroSectionProps) {
         {/* Three Minimal Skill Indicators */}
         <div className="mt-7 flex flex-wrap items-center justify-center gap-y-4">
           {HERO_PILLARS.map(({ label, Icon }, idx) => (
-            <div key={label} className="flex items-center">
+            <motion.div
+              key={label}
+              initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={textRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+              transition={{
+                duration: 0.55,
+                delay: reducedMotion ? 0 : 0.14 + idx * 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="flex items-center"
+            >
               {idx > 0 && (
                 <span
                   aria-hidden="true"
@@ -174,7 +231,7 @@ export function HeroSection({ hasCustomModel }: HeroSectionProps) {
                   {label}
                 </span>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </motion.div>

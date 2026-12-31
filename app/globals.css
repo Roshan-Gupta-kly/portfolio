@@ -213,6 +213,7 @@ body {
 [data-surface="light"] .text-\[\#F5F2EE\]\/88,
 [data-surface="light"] .text-\[\#F5F2EE\]\/85,
 [data-surface="light"] .text-\[\#F5F2F2\]\/85,
+[data-surface="light"] .text-\[\#F5F2EE\]\/84,
 [data-surface="light"] .text-\[\#F5F2EE\]\/82,
 [data-surface="light"] .text-\[\#F5F2EE\]\/80 {
   color: rgba(11, 18, 32, 0.86) !important;
@@ -230,9 +231,10 @@ body {
   color: rgba(11, 18, 32, 0.68) !important;
 }
 
+[data-surface="light"] .text-\[\#F5F2EE\]\/55,
 [data-surface="light"] .text-\[\#F5F2EE\]\/50,
 [data-surface="light"] .text-\[\#F5F2EE\]\/42 {
-  color: rgba(11, 18, 32, 0.54) !important;
+  color: rgba(11, 18, 32, 0.56) !important;
 }
 
 [data-surface="light"] .hover\:text-\[\#F5F2EE\]:hover,
